@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수업공방 · 유튜브 → 교육자료·대본</title>
+<meta name="description" content="유튜브 링크 하나로 초등 3학년 눈높이 교육자료와 쇼츠 대본·기획을 뽑는 마르스 님 전용 웹앱">
+<meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#fbf9f4; --card:#ffffff; --ink:#16211f; --sub:#5c6b68; --line:#e6e1d6;
+  --brand:#0f3d3e; --brand2:#17766f; --accent:#e5763a; --ok:#1f7a4d; --warn:#b4451f;
+  --chip:#f1efe7; --code:#f5f2ea; --shadow:0 1px 2px rgba(15,61,62,.06),0 6px 18px rgba(15,61,62,.06);
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101715; --card:#18211f; --ink:#eef3f1; --sub:#a3b3af; --line:#28332f;
+         --chip:#202b28; --code:#141c1a; --shadow:0 1px 2px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.55;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
+}
+header{
+  position:sticky;top:0;z-index:30;background:var(--brand);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+header .t{font-weight:800;font-size:17px;letter-spacing:-.2px;flex:1;min-width:0}
+header .t small{display:block;font-weight:500;font-size:11.5px;opacity:.78;letter-spacing:0}
+.iconbtn{
+  background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:12px;
+  font-size:18px;display:grid;place-items:center;cursor:pointer;flex:none;
+}
+.iconbtn:active{background:rgba(255,255,255,.3)}
+main{max-width:720px;margin:0 auto;padding:12px 12px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 4px;font-size:15.5px;display:flex;align-items:center;gap:7px}
+.card h2 .num{
+  display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:12px;font-weight:800;flex:none
+}
+.hint{color:var(--sub);font-size:13px;margin:2px 0 10px;line-height:1.5}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:12px 0 6px}
+input[type=text],input[type=url],input[type=password],textarea,select{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:12px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(23,118,111,.14)}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:800;
+  border:0;border-radius:13px;padding:13px 16px;cursor:pointer;background:var(--chip);color:var(--ink);
+  min-height:48px;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:700}
+.btn.small{min-height:40px;padding:8px 12px;font-size:13.5px;border-radius:11px}
+.btn[disabled]{opacity:.5}
+.seg{display:flex;gap:8px;margin:6px 0 2px}
+.seg button{
+  flex:1;font:inherit;font-weight:800;font-size:14.5px;padding:14px 8px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;min-height:56px;
+  line-height:1.25;
+}
+.seg button b{display:block;font-size:15px;color:var(--ink)}
+.seg button.on{border-color:var(--brand2);background:rgba(23,118,111,.09);color:var(--brand2)}
+.seg button.on b{color:var(--brand2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.chip{background:var(--chip);color:var(--sub);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700}
+.chip.ok{background:rgba(31,122,77,.12);color:var(--ok)}
+.chip.warn{background:rgba(180,69,31,.12);color:var(--warn)}
+.vid{display:flex;gap:10px;margin:12px 0 0;align-items:center}
+.vid img{width:104px;height:59px;object-fit:cover;border-radius:10px;background:var(--chip);flex:none}
+.vid .m{min-width:0}
+.vid .m b{display:block;font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vid .m span{font-size:12.5px;color:var(--sub)}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:13.5px;font-weight:800;color:var(--brand2);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸ ";font-size:12px}
+details[open] summary:before{content:"▾ "}
+.bottombar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(to top,var(--bg) 62%,rgba(0,0,0,0));
+  padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+}
+.bottombar .inner{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.bottombar .btn{flex:1;font-size:16px;padding:15px}
+.sheet{
+  position:fixed;inset:0;z-index:60;background:rgba(10,20,18,.45);display:none;align-items:flex-end;
+}
+.sheet.on{display:flex}
+.sheet .panel{
+  background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;
+  padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;
+  animation:up .22s ease-out;
+}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sheet .head h3{margin:0;font-size:17px;flex:1}
+.x{background:var(--chip);border:0;width:36px;height:36px;border-radius:10px;font-size:17px;cursor:pointer;color:var(--ink)}
+table.p{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+table.p th,table.p td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+table.p th{color:var(--sub);font-weight:700}
+#result{display:none}
+#result.on{display:block}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.doc h1{font-size:20px;margin:0 0 8px;line-height:1.35}
+.doc h2{font-size:16.5px;margin:20px 0 8px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
+.doc h2:first-child{margin-top:0;border-top:0;padding-top:0}
+.doc h2 .copy{margin-left:auto;flex:none;background:var(--chip);border:0;border-radius:9px;padding:5px 8px;font-size:11.5px;color:var(--sub);font-weight:800;cursor:pointer}
+.doc h3{font-size:15px;margin:14px 0 6px}
+.doc p{margin:8px 0}
+.doc ul,.doc ol{margin:8px 0;padding-left:20px}
+.doc li{margin:3px 0}
+.doc blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--brand2);background:var(--chip);border-radius:0 10px 10px 0;color:var(--sub)}
+.doc strong{font-weight:800}
+.doc code{background:var(--code);padding:1px 5px;border-radius:6px;font-size:13.5px}
+.doc pre{background:var(--code);padding:12px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.5;border:1px solid var(--line)}
+.doc pre code{background:none;padding:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:12px}
+.doc table{border-collapse:collapse;width:100%;font-size:13px;min-width:420px}
+.doc th,.doc td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.doc th{background:var(--chip);font-weight:800;white-space:nowrap}
+.doc tr:last-child td{border-bottom:0}
+.doc th:last-child,.doc td:last-child{border-right:0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.doc a{color:var(--brand2)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.meter{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:13px;color:var(--sub)}
+.spin{width:16px;height:16px;border:2.5px solid var(--line);border-top-color:var(--brand2);border-radius:50%;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
+  background:#16211f;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:90vw;text-align:center
+}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.log{font-size:12px;color:var(--sub);background:var(--code);border-radius:10px;padding:10px;margin-top:10px;white-space:pre-wrap;display:none;max-height:180px;overflow:auto}
+.log.on{display:block}
+.warnbox{background:rgba(229,118,58,.1);border:1px solid rgba(229,118,58,.35);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px;display:none}
+.warnbox.on{display:block}
+.hist{display:flex;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.hist:last-child{border-bottom:0}
+.hist .b{flex:1;min-width:0}
+.hist .b b{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist .b span{font-size:12px;color:var(--sub)}
+.badge{font-size:11px;font-weight:800;border-radius:8px;padding:3px 7px;background:var(--chip);color:var(--sub);flex:none;align-self:center}
+.note{font-size:12.5px;color:var(--sub);line-height:1.55}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="t">수업공방<small>유튜브 → 교육자료 · 대본</small></div>
+  <button class="iconbtn" id="btnHist" title="최근 만든 자료" aria-label="최근 만든 자료">🕘</button>
+  <button class="iconbtn" id="btnSet" title="설정" aria-label="설정">⚙️</button>
+</header>
+
+<main>
+
+  <!-- 1. 영상 -->
+  <section class="card" id="card1">
+    <h2><span class="num">1</span>영상 가져오기</h2>
+    <p class="hint">유튜브 주소를 붙여넣고 <b>가져오기</b>를 누르세요. AI가 영상을 <b>직접 보고</b> 자료를 만듭니다. (자막이 없어도 됩니다)</p>
+    <div class="row">
+      <input id="url" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"
+             placeholder="https://youtu.be/… 또는 youtu.be/…">
+      <button class="btn primary" id="btnMeta" style="flex:none;padding:12px 16px">가져오기</button>
+    </div>
+    <div class="chips" id="metaChips"></div>
+    <div class="vid" id="vidBox" style="display:none">
+      <img id="thumb" alt="영상 썸네일">
+      <div class="m"><b id="vt">—</b><span id="va"></span></div>
+    </div>
+
+    <details id="pasteWrap">
+      <summary>자막·스크립트 붙여넣기 (선택 · 정확도가 올라갑니다)</summary>
+      <p class="note" style="margin:8px 0">
+        폰 유튜브 앱: 영상 아래 <b>…더보기</b> → <b>스크립트 표시</b> → 전체 선택 후 복사.<br>
+        PC: 영상 아래 <b>…더보기</b> → <b>스크립트 표시</b> → 복사. <b>.srt/.vtt</b> 파일도 그대로 넣으면 시간표를 자동으로 지웁니다.
+      </p>
+      <textarea id="tr" placeholder="여기에 붙여넣기 (없으면 비워 두세요)"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn small ghost" id="btnFile">📄 파일 선택 (.srt/.vtt/.txt)</button>
+        <button class="btn small ghost" id="btnClearTr">지우기</button>
+      </div>
+      <input type="file" id="file" accept=".srt,.vtt,.txt,text/plain" style="display:none">
+      <div class="chips" id="trChips"></div>
+      <label class="f" style="display:flex;gap:8px;align-items:center;font-weight:600;color:var(--sub)">
+        <input type="checkbox" id="noVideo" style="width:20px;height:20px;flex:none"> 영상은 보내지 않고 자막·메모만으로 만들기 (요금 절약)
+      </label>
+    </details>
+  </section>
+
+  <!-- 2. 모드 -->
+  <section class="card" id="card2">
+    <h2><span class="num">2</span>무엇을 만들까요</h2>
+    <div class="seg" id="modeSeg">
+      <button data-mode="A" class="on"><b>교육자료</b>초등 눈높이 6단계</button>
+      <button data-mode="B"><b>대본·기획</b>쇼츠 마스터 프롬프트</button>
+    </div>
+
+    <div id="paneA">
+      <label class="f">눈높이</label>
+      <select id="grade">
+        <option value="초등학교 1학년">초등 1학년</option>
+        <option value="초등학교 3학년" selected>초등 3학년 (기본)</option>
+        <option value="초등학교 5학년">초등 5학년</option>
+        <option value="중학교 1학년">중학교 1학년</option>
+        <option value="성인 일반">성인 일반</option>
+      </select>
+      <label class="f">분량</label>
+      <select id="alen">
+        <option value="짧게">짧게 (한 장 요약)</option>
+        <option value="보통" selected>보통 (기본)</option>
+        <option value="자세히">자세히 (설명 풍부)</option>
+      </select>
+    </div>
+
+    <div id="paneB" style="display:none">
+      <label class="f">만들 작품 형식</label>
+      <select id="fmt">
+        <option value="쇼츠 60초" selected>쇼츠 60초 (세로 1080×1920)</option>
+        <option value="롱폼 정보형 10분">롱폼 정보형 10분 (가로)</option>
+        <option value="뮤직비디오 1곡">뮤직비디오 1곡</option>
+        <option value="AS현장 브이로그">AS·현장 브이로그</option>
+      </select>
+      <label class="f">내 주제 · 목적</label>
+      <textarea id="topic" placeholder="예) 복합기 렌탈이 구매보다 싼 이유를 60초로 / 예) 50대 가장의 마지막 출근길"></textarea>
+      <label class="f">채널 · 타깃 <span style="font-weight:500">(비우면 설정의 기본값)</span></label>
+      <input id="target" type="text" placeholder="예) 유튜브 @choi제임스 / 50~60대 남성 중심">
+      <label class="f">톤 · 하면 안 되는 것</label>
+      <input id="tone" type="text" placeholder="예) 담백한 존댓말 / 실존 가수·원곡 언급 금지">
+      <label class="f">예산 상한</label>
+      <input id="budget" type="text" placeholder="예) Suno 20크레딧 / 영상 80크레딧 / 렌더 1회">
+      <label class="f">공개 예정</label>
+      <input id="when" type="text" placeholder="예) 2026-12-20 19:00">
+    </div>
+  </section>
+
+  <!-- 3. 만들기 -->
+  <section class="card" id="card3">
+    <h2><span class="num">3</span>만들기</h2>
+    <p class="hint" id="costHint">10분 영상 1편이면 약 <b>40~90원</b> 정도예요. 무료 등급 키를 쓰면 <b>0원</b>입니다.</p>
+    <div class="warnbox" id="warn"></div>
+    <div class="meter" id="meter" style="display:none"><span class="spin"></span><span id="meterT">준비 중…</span></div>
+    <div class="log" id="log"></div>
+    <button class="btn small ghost" id="btnSample" style="width:100%;margin-top:10px">🔎 키 없이 샘플 결과 미리 보기</button>
+  </section>
+
+  <!-- 결과 -->
+  <section id="result">
+    <div class="tools">
+      <button class="btn small ghost" id="btnAllCopy">📋 전체 복사</button>
+      <button class="btn small ghost" id="btnMd">⬇️ .md 저장</button>
+      <button class="btn small ghost" id="btnHtml">⬇️ .html 저장</button>
+      <button class="btn small ghost" id="btnNew">✚ 새로 만들기</button>
+    </div>
+    <div class="doc" id="doc"></div>
+  </section>
+</main>
+
+<div class="bottombar">
+  <div class="inner">
+    <button class="btn primary" id="btnGo">✨ 자료 만들기</button>
+  </div>
+</div>
+
+<!-- 설정 -->
+<div class="sheet" id="sheetSet">
+  <div class="panel">
+    <div class="head"><h3>설정</h3><button class="x" data-close>✕</button></div>
+
+    <label class="f">내 Gemini API 키</label>
+    <div class="row">
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+      <button class="btn small ghost" id="btnEye" style="flex:none">보기</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn small" id="btnSaveKey">저장</button>
+      <button class="btn small ghost" id="btnCheck">키 확인 · 모델 새로고침</button>
+      <button class="btn small ghost" id="btnDelKey">키 삭제</button>
+    </div>
+    <p class="note" style="margin-top:8px">
+      키는 <b>이 브라우저(이 폰)에만</b> 저장되고 서버로 보내지 않아요. 남의 폰·공용 PC에서는 쓰지 마세요.<br>
+      키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> → Create API key (무료로 만들 수 있어요)
+    </p>
+
+    <label class="f">모델</label>
+    <select id="model">
+      <option value="gemini-3.8-flash" selected>gemini-3.8-flash · 품질 우선 (기본)</option>
+      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite · 가장 저렴</option>
+      <option value="gemini-4-hydrogen">gemini-4-hydrogen · 최신 범용</option>
+    </select>
+    <input id="modelCustom" type="text" placeholder="직접 입력 (예: gemini-3.8-flash)" style="margin-top:8px">
+    <div class="chips" id="modelChips"></div>
+
+    <label class="f">생각 깊이</label>
+    <select id="think">
+      <option value="LOW" selected>빠르게 (기본 · 저렴)</option>
+      <option value="MEDIUM">보통</option>
+      <option value="HIGH">깊게 (느림 · 비쌈)</option>
+    </select>
+
+    <h3 style="font-size:14px;margin:18px 0 4px">예상 비용 (1회 기준 · 달러 공시가를 원으로 환산한 추정)</h3>
+    <table class="p">
+      <thead><tr><th>모델</th><th>입력</th><th>출력</th><th>10분 영상 1편</th></tr></thead>
+      <tbody>
+        <tr><td>3.8-flash</td><td>$0.75/M</td><td>$3.75/M</td><td>약 60~90원</td></tr>
+        <tr><td>3.5-flash-lite</td><td>$0.30/M</td><td>$2.50/M</td><td>약 25~40원</td></tr>
+        <tr><td>4-hydrogen</td><td>$1.50/M</td><td>$7.50/M</td><td>약 120~180원</td></tr>
+      </tbody>
+    </table>
+    <p class="note">
+      · <b>무료 등급 키</b>는 요금이 0원이지만 하루 요청 수 제한이 있어요. 한도가 차면 내일 다시 되거나, 결제를 켜면 이어집니다.<br>
+      · 실제 금액은 영상 길이·자막 길이에 따라 달라지고, 생성이 끝나면 <b>실측 토큰과 금액</b>을 결과 위에 표시합니다.<br>
+      · 환율은 1,400원/달러로 계산(추정)합니다. 공시가는 2026-12-10 확인값이에요.
+    </p>
+
+    <h3 style="font-size:14px;margin:18px 0 4px">내 기본값 (대본 모드에서 자동으로 채워요)</h3>
+    <label class="f">채널 · 타깃</label>
+    <input id="dTarget" type="text" placeholder="예) 유튜브 @choi제임스 / 50~60대 남성 70%">
+    <label class="f">톤 · 하면 안 되는 것</label>
+    <input id="dTone" type="text" placeholder="예) 담백한 존댓말, 실존 가수·원곡 언급 금지">
+    <label class="f">예산 상한</label>
+    <input id="dBudget" type="text" placeholder="예) Suno 20크레딧 / 영상 80크레딧 / 렌더 1회">
+    <button class="btn primary" id="btnSaveDef" style="width:100%;margin-top:12px">기본값 저장</button>
+
+    <h3 style="font-size:14px;margin:18px 0 4px">쓰는 법</h3>
+    <p class="note">
+      1) 위에 <b>키 저장</b> → 2) 첫 화면에 유튜브 주소 → <b>가져오기</b> → 3) 모드 고르고 <b>자료 만들기</b>.<br>
+      결과는 <b>전체 복사</b>해서 블로그·메모장에 붙이거나 <b>.md/.html</b>로 저장하세요.
+    </p>
+    <p class="note" id="usageLine"></p>
+    <button class="btn ghost" data-close style="width:100%;margin-top:10px">닫기</button>
+  </div>
+</div>
+
+<!-- 기록 -->
+<div class="sheet" id="sheetHist">
+  <div class="panel">
+    <div class="head"><h3>최근 만든 자료</h3><button class="x" data-close>✕</button></div>
+    <div id="histList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ 저장소 ============ */
+var LS = {
+  get:function(k,d){ try{ var v=localStorage.getItem('ytclass.'+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set:function(k,v){ try{ localStorage.setItem('ytclass.'+k, JSON.stringify(v)); }catch(e){} },
+  del:function(k){ try{ localStorage.removeItem('ytclass.'+k); }catch(e){} }
+};
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+var USD_KRW = 1400;
+var PRICES = [
+  {p:'gemini-3.8-flash',     i:0.75, o:3.75},
+  {p:'gemini-3.6-flash',     i:0.75, o:3.75},
+  {p:'gemini-3.5-flash-lite',i:0.30, o:2.50},
+  {p:'gemini-3.1-flash-lite',i:0.10, o:0.40},
+  {p:'gemini-4-hydrogen',    i:1.50, o:7.50},
+  {p:'gemini-4-neon',        i:3.00, o:15.0},
+  {p:'gemini-4-carbon',      i:4.00, o:20.0},
+  {p:'gemini-2.5-flash',     i:0.30, o:2.50}
+];
+
+var S = {
+  setting: LS.get('setting', {key:'', model:'gemini-3.8-flash', think:'LOW', custom:'', dTarget:'', dTone:'', dBudget:''}),
+  video: {id:'', title:'', author:'', thumb:''},
+  mode: 'A',
+  running:false,
+  md:'',
+  meta:{},
+  usage:null
+};
+var CTRL = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__T__</title><style>body{font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;max-width:820px;margin:0 auto;padding:22px 16px 60px;line-height:1.65;color:#16211f;background:#fbf9f4}h1{font-size:23px;line-height:1.35}h2{font-size:17px;margin-top:26px;padding-top:14px;border-top:1px solid #e6e1d6}h3{font-size:15px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}th,td{border:1px solid #ddd6c8;padding:7px;vertical-align:top;text-align:left}th{background:#f1efe7}pre{background:#f5f2ea;padding:12px;border-radius:10px;overflow:auto;font-size:12.5px}code{background:#f5f2ea;padding:1px 4px;border-radius:5px}blockquote{border-left:3px solid #17766f;margin:10px 0;padding:6px 12px;background:#f5f2ea}@media print{body{background:#fff}}</style></head><body>__B__<p style="margin-top:40px;font-size:12px;color:#8a938f">수업공방에서 만든 자료 · __D__</p></body></html>';
+
+/* ============ 공용 ============ */
+function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('on');},2200); }
+function warn(msg){ var w=$('#warn'); if(msg){ w.innerHTML=msg; w.classList.add('on'); } else { w.classList.remove('on'); w.innerHTML=''; } }
+function logline(s){ var l=$('#log'); l.classList.add('on'); l.textContent += (l.textContent? '\n':'') + s; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtDate(t){ var d=new Date(t); return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+
+/* ============ 영상 주소 ============ */
+function parseVideoId(input){
+  var s=(input||'').trim();
+  if(!s) return '';
+  if(/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  try{
+    var u=new URL(/^https?:\/\//i.test(s)? s : 'https://'+s);
+    var h=u.hostname.replace(/^www\./,'').toLowerCase();
+    if(h==='youtu.be'){ var p=u.pathname.split('/').filter(Boolean)[0]; return (p&&/^[A-Za-z0-9_-]{11}$/.test(p))?p:''; }
+    if(h==='youtube.com'||h==='m.youtube.com'||h==='music.youtube.com'||h==='youtube-nocookie.com'){
+      var v=u.searchParams.get('v'); if(v&&/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+      var m=u.pathname.match(/\/(shorts|embed|live|v)\/([A-Za-z0-9_-]{11})/);
+      if(m) return m[2];
+    }
+  }catch(e){}
+  if(/youtu/i.test(s)){ var m=s.match(/([A-Za-z0-9_-]{11})(?:[?&#/]|$)/); if(m) return m[1]; }
+  return '';
+}
+
+function setMetaChips(list){
+  var box=$('#metaChips'); box.innerHTML='';
+  list.forEach(function(o){ var d=document.createElement('span'); d.className='chip '+(o.k||''); d.textContent=o.t; box.appendChild(d); });
+}
+
+function fetchMeta(){
+  var id=parseVideoId($('#url').value);
+  if(!id){ setMetaChips([{t:'주소를 다시 확인해 주세요',k:'warn'}]); toast('유튜브 주소를 못 찾았어요'); return; }
+  S.video.id=id;
+  $('#metaChips').innerHTML='';
+  setMetaChips([{t:'영상 확인 중…'}]);
+  var url='https://noembed.com/embed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id);
+  fetch(url).then(function(r){ return r.json(); }).then(function(j){
+    if(j && j.title){
+      S.video.title=j.title; S.video.author=j.author_name||''; S.video.thumb=j.thumbnail_url||('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');
+      $('#vt').textContent=j.title; $('#va').textContent=j.author_name||''; $('#thumb').src=S.video.thumb;
+      $('#vidBox').style.display='flex';
+      setMetaChips([{t:'영상 인식 완료',k:'ok'},{t:'자막 없이도 OK',k:'ok'}]);
+    } else { throw new Error('no data'); }
+  }).catch(function(){
+    S.video.title=''; S.video.author='';
+    $('#vidBox').style.display='flex';
+    $('#vt').textContent='제목을 불러오지 못했어요 (그래도 만들 수 있어요)';
+    $('#va').textContent='영상 주소: '+id;
+    $('#thumb').src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+    setMetaChips([{t:'주소는 인식됨',k:'ok'},{t:'제목 자동 조회 실패',k:'warn'}]);
+  });
+}
+
+/* ============ 자막 정리 ============ */
+function cleanTranscript(raw){
+  var t=(raw||'').replace(/\r/g,'');
+  if(!t.trim()) return '';
+  var isCue=/^\s*WEBVTT/.test(t) || /\d{2}:\d{2}:\d{2}[.,]\d{3}\s*-->/.test(t) || /^\d{2}:\d{2}[.,]\d{3}\s*-->/.test(t);
+  if(isCue){
+    var out=[];
+    t.split('\n').forEach(function(line){
+      var l=line.trim();
+      if(!l) return;
+      if(/^WEBVTT/.test(l)||/^NOTE\b/.test(l)||/^Kind:|^Language:/.test(l)) return;
+      if(/^\d+$/.test(l)) return;
+      if(/-->/.test(l)) return;
+      if(/^(align|position|line):/i.test(l)) return;
+      l=l.replace(/<[^>]+>/g,'').replace(/\{\\[^}]*\}/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim();
+      if(l) out.push(l);
+    });
+    var j=[];
+    out.forEach(function(l){ if(j.length===0 || j[j.length-1]!==l) j.push(l); });
+    return j.join(' ').replace(/\s{2,}/g,' ').trim();
+  }
+  var lines=t.split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+  var k=[];
+  lines.forEach(function(l){ if(k.length===0 || k[k.length-1]!==l) k.push(l); });
+  return k.join(' ').replace(/\s{2,}/g,' ').trim();
+}
+function updateTrChips(){
+  var n=($('#tr').value||'').trim().length;
+  var box=$('#trChips'); box.innerHTML='';
+  if(n>0){ var d=document.createElement('span'); d.className='chip ok'; d.textContent='붙여넣음 '+n.toLocaleString()+'자'; box.appendChild(d); }
+}
+
+/* ============ 프롬프트 ============ */
+var SYS_BASE = [
+"너는 한국어로 쓰는 '수업공방' 도우미다. 사용자는 50대 사업가이고, 유튜브 영상을 수업·콘텐츠 재료로 바꾼다.",
+"가장 중요한 규칙: 확인한 것만 쓴다. 영상에서 보지 못했거나 자막에 없는 내용은 지어내지 말고 '(영상에 안 나옴)'이라고 적는다.",
+"표와 목록을 우선하고, 문장은 짧게 쓴다. 존댓말을 쓴다.",
+"출력은 마크다운으로 한다. 서두 인사말, '네, 알겠습니다' 같은 말, 마무리 감상은 쓰지 않는다."
+].join(' ');
+
+function buildPromptA(){
+  var grade=$('#grade').value, len=$('#alen').value;
+  var p=[];
+  p.push('## 입력');
+  p.push('- 영상 링크: https://www.youtube.com/watch?v='+(S.video.id||''));
+  if(S.video.title) p.push('- 영상 제목: '+S.video.title);
+  if(S.video.author) p.push('- 채널: '+S.video.author);
+  var tr=cleanTranscript($('#tr').value);
+  if(tr) p.push('- 자막/스크립트(사용자 제공):\n"""\n'+tr.slice(0,60000)+'\n"""');
+  if($('#noVideo').checked) p.push('- 주의: 영상은 첨부하지 않았다. 위 자막/스크립트와 제목만으로 작성한다.');
+  p.push('');
+  p.push('## 요청');
+  p.push('위 영상을 '+grade+'이 이해할 수 있는 교육자료로 정리해 주세요. 분량은 '+len+'입니다.');
+  p.push('');
+  p.push('## 출력 형식 (제목 그대로, 순서 고정)');
+  p.push('# (영상 제목을 살린 교육자료 제목)');
+  p.push('> 한 줄 요약: 40자 이내');
+  p.push('## ① 지금 상황');
+  p.push('이 영상이 다루는 문제·배경을 '+grade+' 눈높이로 3~5문장. 비유 1개를 꼭 넣는다.');
+  p.push('## ② 핵심 포인트');
+  p.push('3개. 각각 `**핵심어** — 설명 2~3문장` 형식.');
+  p.push('## ③ 장단점');
+  p.push('마크다운 표. 열: 좋은 점 | 아쉬운 점. 각 3줄.');
+  p.push('## ④ 확장성');
+  p.push('이 내용을 다른 곳에 어떻게 넓힐 수 있는지 3가지. 각 1~2문장.');
+  p.push('## ⑤ 미래 비전');
+  p.push('5~10년 뒤 이 분야가 어떻게 달라질지 3~4문장.');
+  p.push('## ⑥ 그 외 조언');
+  p.push('- 오늘 바로 해볼 것 1가지');
+  p.push('- 집에서 해볼 것 1가지');
+  p.push('- 어른(선생님·부모)이 아이에게 물어볼 질문 2개');
+  p.push('## 근거 확인');
+  p.push('마크다운 표. 열: 시각(mm:ss) | 영상에서 확인한 장면·발언. 실제로 본 것만 적는다. 자막만 받았다면 자막에 나온 표현만.');
+  p.push('');
+  p.push('## 쓰기 규칙');
+  p.push('- 한 문장은 25자 안팎으로 짧게. 어려운 낱말은 괄호 안에 쉬운 뜻을 붙인다.');
+  p.push('- 초등 눈높이에서는 한자어·영어 약어를 최소화하고, 꼭 필요하면 풀어 쓴다.');
+  p.push('- 영상에 없는 수치·날짜·이름은 쓰지 않는다. 필요하면 "(영상에 안 나옴)"으로 표시한다.');
+  return p.join('\n');
+}
+
+var MASTER_RULES = [
+'# 역할',
+"너는 '원본급 작품 제작 PD'다. 유튜브 채널을 역설계해 성공 공식을 뽑고, 그 공식으로 새 오리지널 작품을 설계하며, 제작비(크레딧)와 수정 횟수를 최소로 쓰는 사람이다. 감상하지 않고 수치로 판정한다.",
+'# 절대 규칙',
+'1. 확인된 것만 쓴다. 벤치마크 수치는 각 항목에 `확인` 또는 `추정`을 붙이고, 보지 못한 값은 "확인 필요"로 남긴다.',
+'2. 복제 금지. 실존 가수·원곡·타인 영상 클립·로고·BGM을 그대로 쓰지 않는다. 벤치마킹은 구조·리듬·포장 공식까지만. 실존 가수 목소리 재현 프롬프트는 쓰지 않는다.',
+'3. 출력은 아래 지정 섹션, 순서 고정, 제목 그대로. 표를 우선한다.',
+'4. 모든 프롬프트는 그대로 복사해 쓸 수 있는 완성 문장. 영상·음악 프롬프트는 영문, 대본·자막은 한국어.',
+'5. 수치를 비우지 않는다. 해상도·비율·초·컷 길이·글자수·LUFS·dB·크레딧을 채운다.',
+'6. 예산 상한을 넘는 대안은 제시하지 않는다.',
+'7. "예쁘다·좋다·감동적이다" 같은 감상 금지. 판단은 근거와 숫자로만.',
+'8. 냉정 검증 섹션에서 약점을 최소 3개 먼저 쓴다. 칭찬부터 쓰지 않는다.',
+'9. 확인된 수치와 내부 목표치를 구분해 표기한다(예: "YouTube 공식 100자" / "우리 목표 완주율 35%").',
+'10. 마지막에 미달 항목을 스스로 표시한다. 미달이 있으면 "통과"라고 쓰지 않는다.',
+'# 포맷 분기',
+'- 쇼츠 60초: 컷 1.2~2.5초 / 1080×1920 / 나레이션 320~360자 / 마지막 5초 루프 훅 / 자막 한 줄 12~16자 최대 2줄 / 하단 22% 비움',
+'- 롱폼 정보형 10분: 컷 3~6초 / 1920×1080 / 챕터 5~7개(00:00 시작) / 중간 요약 1회 / 자막 하단 12% 비움',
+'- 뮤직비디오 1곡: 24컷 기준 / 발성한 가사 줄만 자막 / 클라이맥스 65~80% / 음량 -14 LUFS, -1 dBTP / 16:9',
+'- AS현장 브이로그: 사진→컷 재구성 / 실명·얼굴·차량번호 모자이크 / 3단 구조(문제→진단→조치)',
+'# 문체',
+'- 초등 고학년도 읽는 쉬운 문장. 존댓말. 한 문장 40자 이내. 표 우선. 표 밖 설명은 3줄을 넘기지 않는다.'
+].join('\n');
+
+function buildPromptB(){
+  var fmt=$('#fmt').value;
+  var target=$('#target').value || S.setting.dTarget || '';
+  var tone=$('#tone').value || S.setting.dTone || '';
+  var budget=$('#budget').value || S.setting.dBudget || '';
+  var topic=$('#topic').value || '';
+  var when=$('#when').value || '';
+  var p=[];
+  p.push(MASTER_RULES);
+  p.push('');
+  p.push('# 내 입력');
+  p.push('- 벤치마크 URL: https://www.youtube.com/watch?v='+(S.video.id||''));
+  if(S.video.title) p.push('- 벤치마크 제목: '+S.video.title+(S.video.author?(' / 채널: '+S.video.author):''));
+  p.push('- 내 주제/목적: '+(topic||'(영상에서 뽑아낼 만한 것으로 제안)'));
+  p.push('- 포맷: '+fmt);
+  p.push('- 채널·타깃: '+(target||'(일반 시청자, 30~60대)'));
+  p.push('- 톤·금기: '+(tone||'(담백한 존댓말)'));
+  p.push('- 보유 자산: (명시 없음 — 일반적인 스마트폰·무료 도구로 가능한 범위)');
+  p.push('- 예산 상한: '+(budget||'(최소 비용: 무료 도구 우선, 유료는 대안으로만)'));
+  p.push('- 공개 예정일·시각: '+(when||'(미정)'));
+  var tr=cleanTranscript($('#tr').value);
+  if(tr) p.push('- 참고 자막: \n"""\n'+tr.slice(0,40000)+'\n"""');
+  if($('#noVideo').checked) p.push('- 주의: 영상은 첨부하지 않았다. 제목·자막만으로 판단하고, 보지 못한 값은 "확인 필요"로 적는다.');
+  p.push('');
+  p.push('# 출력 (이 순서·제목 그대로)');
+  p.push('## 0. 로그라인과 오늘의 판단');
+  p.push('- 로그라인 1문장(누가·무엇을·왜 보는가), 승산 근거 2개(숫자 포함), 가장 큰 위험 1개와 대비책');
+  p.push('## 1. 벤치마크 해부표');
+  p.push('- 표: 항목 | 벤치마크 영상 | 확인/추정 — 구독자·조회수·길이·제목 길이·썸네일 인물 유무·고정댓글·업로드 주기');
+  p.push('- 성공 공식 7요소 표: ①타깃의 미충족 욕구 ②3초 훅 ③포장 문법 ④길이·호흡 ⑤감정 곡선 ⑥재방문 장치 ⑦수익화 장치 × (벤치마크 방식 | 확인/추정 | 우리 재현 여부)');
+  p.push('- 버릴 점 3개: 무엇 | 왜 | 대체안');
+  p.push('## 2. 기획서와 제목 5안');
+  p.push('- 타깃 1인 페르소나, 차별점 1문장');
+  p.push('- 제목 5안 표: 제목 | 글자수 | 공식(손실회피/반전수치/질문/콜드오픈/인물대사) | 클릭되는 이유 1줄. 100자 이내, 추천 1개와 이유');
+  p.push('- 썸네일 문구 5안(각 5~7자) + 인물 표정 지시 1줄 + 구조 한 줄: 훅→전개→클라이맥스(65~80%)→착지→CTA');
+  p.push('## 3. '+fmt+' 타임코드 대본');
+  p.push('- 표: 구간 | 시작~끝(초) | 화면(무엇이 보이는가) | 나레이션 | 자막(실제 노출 글자) | SFX/음악 | 목표 잔존율');
+  p.push('- 첫 3초 훅 공식 명시, 오픈루프 3개 위치, 총 컷 수, 나레이션 글자수(한국어 분당 320~360자 기준)');
+  p.push('## 4. Veo 영상 프롬프트');
+  p.push('- [STYLE KEY] 1블록(화풍·렌즈·색보정·그레인·조명 색온도·인물 고정 문구·SEED 번호) — "매 클립에 그대로 붙인다"');
+  p.push('- [THUMBNAIL] 영문 프롬프트 + 한국어 문구 배치 지시 + 금지 항목');
+  p.push('- [CLIP 01]부터 [CLIP N]까지, 대본 컷 수에 맞춰. 각 클립은 `[카메라 무브 1개]+[피사체]+[행동]+[배경]+[조명]+[스타일]+Audio: ... no music` 영문 완성문, 길이 4/6/8초 명시');
+  p.push('- [NEGATIVE] 넣지 말 것 목록');
+  p.push('## 5. Suno 프롬프트');
+  p.push('- [Styles] 950~1,000자 영문(장르·BPM·키 → 보컬 음색·음역 상한 → 편곡 → 믹스 → 감정, 앞 200자에 장르·보컬)');
+  p.push('- [Exclude Styles] 3~6개 태그');
+  p.push('- [Lyrics] 구간 태그 사용, 줄수는 (길이초÷60×BPM÷2)줄, 최종 후렴 최고음 A#4 1~2회·B4 이상 금지');
+  p.push('- [Mix] -14 LUFS / -1 dBTP / 48kHz, 고음 처방');
+  p.push('- 곡이 필요 없으면 [BGM 큐시트] 표와 [SFX 큐시트] 표로 대신한다');
+  p.push('## 6. 업로드 세트');
+  p.push('- 제목 최종 1개(100자 이내) + 대체 1개, 설명란 전문(첫 2줄에 키워드+결론, AI 고지), 태그 12~15개, 고정댓글 1개, 공개 시각');
+  p.push('## 7. 냉정 검증');
+  p.push('- 약점 3개 표: 약점 | 왜 약한가 | 보강안');
+  p.push('- 타깃 적합성 5항(연령·성별 | 말투 | 색감 | 속도 | 문구) O/X');
+  p.push('- 안전 8항 점검: AI 고지 / 초상권 / 상표·로고 / 음원·폰트 라이선스 / 사실 확인 / 개인정보 / 타인 클립 금지 / 아동·민감 소재');
+  p.push('- 마지막 줄에 "미달 N건" 형식으로 자체 판정. 미달이 있으면 "통과"라고 쓰지 않는다.');
+  return p.join('\n');
+}
+
+/* ============ 샘플 (키 없이 화면 미리보기) ============ */
+var SAMPLE_A = [
+"# 복합기, 사는 것보다 빌리는 게 나을까?",
+"",
+"> 한 줄 요약: 기계를 사면 관리가 내 몫이고, 빌리면 관리까지 같이 맡겨요.",
+"",
+"## ① 지금 상황",
+"회사나 가게에서 복합기를 한 대 사려면 돈이 꽤 많이 들어요.",
+"그런데 고장이 나면 수리비가 또 따로 나가고, 토너도 직접 사야 해요.",
+"비유하면 자가용을 사면 기름값·보험·수리를 내가 다 챙겨야 하는 것과 같아요.",
+"빌리는 것은 택시를 타는 것과 비슷해요. 내 차는 아니지만, 타기만 하면 돼요.",
+"",
+"## ② 핵심 포인트",
+"- **값을 나누어 내요** — 비싼 기계를 한 번에 사지 않고, 매달 조금씩 나누어 넣니다.",
+"- **관리가 함께 와요** — 토너 보충과 고장 수리를 맡은 회사가 책임집니다.",
+"- **바꾸기 쉬워요** — 일이 늘어나면 더 빠른 기계로 바꿀 수 있어요.",
+"",
+"## ③ 장단점",
+"| 좋은 점 | 아쉬운 점 |",
+"| --- | --- |",
+"| 처음 내는 돈이 적어요 | 오래 쓰면 모두 낸 돈이 비슷해져요 |",
+"| 고장 나면 바로 고쳐 줘요 | 정해진 기간을 채워야 해요 |",
+"| 토너·수리를 신경 쓰지 않아요 | 기계가 내 것이 아니에요 |",
+"",
+"## ④ 확장성",
+"1. 집에서 쓰는 작은 프린터도 같은 방식으로 바꿀 수 있어요.",
+"2. 학교나 가게처럼 종이를 많이 쓰는 곳에 잘 맞아요.",
+"3. 사무실의 복사기·프린터·스캐너를 한꺼번에 관리할 수 있어요.",
+"",
+"## ⑤ 미래 비전",
+"앞으로 기계는 스스로 상태를 살펴요.",
+"종이가 떨어질 때쯤 미리 알려 주고, 고장이 나기 전에 부품을 바꿔 줍니다.",
+"그래서 회사는 기계 걱정 없이 하던 일에만 집중하게 됩니다.",
+"",
+"## ⑥ 그 외 조언",
+"- 오늘 바로 해볼 것: 지금 쓰는 기계의 한 달 수리비를 종이에 적어 보세요.",
+"- 집에서 해볼 것: 우리 집 프린터가 1년에 몇 장을 찍는지 세어 보세요.",
+"- 어른에게 물어보기: 빌리는 것과 사는 것 중에 무엇이 더 편한가요?",
+"- 어른에게 물어보기: 고장이 나면 누가 고쳐 주나요?",
+"",
+"## 근거 확인",
+"| 시각 (mm:ss) | 영상에서 확인한 장면·발언 |",
+"| --- | --- |",
+"| 00:12 | 관리가 포함된다고 설명하는 장면 |",
+"| 01:05 | 고장을 고치는 장면 |",
+"| (영상에 안 나옴) | 구체적인 월 요금 |",
+"",
+"> 이 화면은 키 없이 보는 **샘플**입니다. 실제 생성은 영상 내용에 맞춰 새로 만들어집니다."
+].join("\n");
+
+var SAMPLE_B = [
+"## 0. 로그라인과 오늘의 판단",
+"- 로그라인: 사무실 기계값에 놀라는 사장님이, 빌리면 관리까지 맡길 수 있다는 걸 60초에 알게 된다.",
+"- 승산 1: 경쟁 채널에서 같은 주제가 중앙값의 6배가 넘는 조회수를 냈습니다(확인 필요: 실시간 재확인).",
+"- 승산 2: 15초 안에 끝나는 짧은 형식이라 끝까지 보는 비율이 높습니다(추정).",
+"- 위험: 요금을 말하지 않으면 신뢰가 떨어집니다. 대비책: 숫자 대신 ‘나누어 낸다’만 말한다.",
+"",
+"## 1. 벤치마크 해부표",
+"| 항목 | 벤치마크 영상 | 확인/추정 |",
+"| --- | --- | --- |",
+"| 길이 | 0:47 | 확인 |",
+"| 제목 길이 | 24자 | 확인 |",
+"| 썸네일 인물 | 있음 | 확인 |",
+"| 업로드 주기 | 주 2회 | 추정 |",
+"",
+"- 버릴 점: ①원본의 말 빠름 → 우리는 천천히 ②과장된 숫자 → 빼기 ③긴 인트로 → 바로 훅",
+"",
+"## 2. 기획서와 제목 5안",
+"| 제목 | 글자수 | 공식 | 클릭되는 이유 |",
+"| --- | --- | --- | --- |",
+"| 기계값에 놀랐다면 이 영상만 보세요 | 20 | 손실회피 | 돈을 잃을까 봐 멈춥니다 |",
+"| 리스보다 센 렌탈, 이유가 있습니다 | 18 | 반전수치 | 말이 안 되는 말에 궁금해집니다 |",
+"| 복합기, 사면 후회할까요? | 14 | 질문 | 바로 내 상황이라 멈춥니다 |",
+"| 3년 쓰면 얼마 나갈까 | 12 | 반전수치 | 계산을 보고 싶어집니다 |",
+"| 사장님, 그 기계 아직 사셨어요? | 17 | 인물대사 | 누군가 말 거는 느낌입니다 |",
+"",
+"- 추천: 1안. 대상이 바로 자기 지갑 이야기로 느낍니다.",
+"",
+"## 3. 쇼츠 60초 타임코드 대본",
+"| 구간 | 시작~끝(초) | 화면 | 나레이션 | 자막 | SFX | 목표 잔존율 |",
+"| --- | --- | --- | --- | --- | --- | --- |",
+"| 훅 | 0~3 | 사장님 클로즈업 | 기계값에 놀라셨죠? | 기계값에 놀랐다면 | 없음 | 90% |",
+"| 문제 | 3~14 | 영수증 | 사면 수리비가 따로 옵니다 | 수리비가 따로 | 낮게 | 70% |",
+"| 반전 | 14~30 | 기계 돌아가는 손 | 빌리면 관리까지 옵니다 | 관리까지 옵니다 | 살짝 | 55% |",
+"| 해결 | 30~48 | 토너 교체 | 토너도 회사가 챙깁니다 | 토너도 챙겨 줌 | 밝게 | 40% |",
+"| 착지 | 48~60 | 번호판 | 궁금하면 전화 한 번 | 1544-4065 | 위로 | 30% |",
+"",
+"- 첫 3초 공식: 질문형. 총 18컷(1.2~2.5초 리듬). 나레이션 208자(분당 330자 기준).",
+"",
+"## 4. Veo 영상 프롬프트",
+"```",
+"[STYLE KEY] Clean office documentary look, 35mm lens, soft window light 5200K, subtle grain, muted warm grade, same male owner 50s short gray hair navy shirt in every clip, SEED 77120. Append this block to every clip.",
+"```",
+"- [CLIP 01] Slow dolly-in on a 50s Korean owner standing by a copy machine in a small office, he looks at a receipt with a tired expression, morning light, no music. 4s.",
+"- [CLIP 02] Handheld medium shot of hands feeding paper into the machine, paper tray closing, soft mechanical sound, no music. 4s.",
+"- [NEGATIVE] watermark, on-screen text, distorted hands, invented logos, heavy bokeh",
+"",
+"## 5. Suno 프롬프트",
+"```",
+"[Styles] Warm Korean indie pop, 92 BPM, 4/4, D major, male mid-baritone in a comfortable middle register, grounded chest-led mixed voice, maximum pitch G4-A4, chorus grows through harmony and arrangement rather than a higher vocal range, restrained vibrato, no high belting, acoustic guitar, soft brush drums, warm bass, intimate room mix, reassuring mood. (앞 200자에 장르·보컬 고정)",
+"[Exclude Styles] gang-vocal shouts, EDM drop, autotune, female vocal, rap verse",
+"[Lyrics] [Intro] [Verse 1] [Chorus - restrained | chest-led mixed voice | no belting | warm] [Outro] — 60초 길이면 약 46줄",
+"[Mix] -14 LUFS / -1 dBTP / 48kHz",
+"```",
+"",
+"## 6. 업로드 세트",
+"- 제목: 복합기, 사면 후회할까요? (18자)",
+"- 설명 첫 두 줄: 사무실 기계값, 사는 것과 빌리는 것의 차이를 60초로 정리했습니다. / 관리가 포함되면 수리비 걱정이 줄어듭니다.",
+"- 태그: 복합기, 복사기임대, 프린터관리, 사무기기, 소상공인, 원가절감, 토너, AS, 렌탈, 수원사무기기, 인쇄, 사무실",
+"- 고정댓글: 기계값 계산이 궁금하시면 댓글로 ‘계산’ 남겨 주세요.",
+"- 공개: 미정 · AI 생성 장면 포함 고지 문구 삽입",
+"",
+"## 7. 냉정 검증",
+"- 약점 1: 요금 숫자가 없어 신뢰가 약합니다 → 보강: 다음 편에서 범위로 제시",
+"- 약점 2: 컷 리듬이 1.2초보다 느립니다 → 보강: 14~30초 구간 4컷 추가",
+"- 약점 3: 썸네일 인물 표정이 밋밋합니다 → 보강: 눈썹을 올린 표정으로 교체",
+"",
+"**미달 2건 — 이 상태로는 G0 승인 불가** (요금 근거 없음 · 컷 리듬 미달)",
+"",
+"> 이 화면은 키 없이 보는 **샘플**입니다. 실제 생성은 고른 영상을 직접 보고 새로 만듭니다."
+].join("\n");
+
+/* ============ Gemini 호출 ============ */
+function currentModel(){ return (S.setting.custom && S.setting.custom.trim()) ? S.setting.custom.trim() : S.setting.model; }
+
+function priceOf(model){
+  var m=(model||'').toLowerCase(), best=null;
+  PRICES.forEach(function(p){ if(m.indexOf(p.p)===0 && (!best||p.p.length>best.p.length)) best=p; });
+  return best || {p:'기본', i:0.75, o:3.75};
+}
+function costKrw(model, usage){
+  if(!usage) return null;
+  var p=priceOf(model);
+  var inTok=usage.promptTokenCount||0;
+  var outTok=(usage.candidatesTokenCount||0)+(usage.thoughtsTokenCount||0);
+  var usd=inTok/1e6*p.i + outTok/1e6*p.o;
+  return {krw:Math.round(usd*USD_KRW), usd:usd, inTok:inTok, outTok:outTok};
+}
+
+function buildBody(mode, opts){
+  var parts=[];
+  if(!opts.noVideo && S.video.id){
+    parts.push({fileData:{fileUri:'https://www.youtube.com/watch?v='+S.video.id, mimeType:'video/mp4'}});
+  }
+  parts.push({text: (mode==='A'? buildPromptA() : buildPromptB()) });
+  var body={
+    systemInstruction:{parts:[{text:SYS_BASE}]},
+    contents:[{role:'user',parts:parts}],
+    generationConfig:{
+      temperature: mode==='A'?0.6:0.7,
+      maxOutputTokens: mode==='A'?8192:16384
+    }
+  };
+  if(opts.resolution) body.generationConfig.mediaResolution='MEDIA_RESOLUTION_LOW';
+  if(opts.think && opts.think!=='NONE') body.generationConfig.thinkingConfig={thinkingLevel:opts.think};
+  return body;
+}
+
+function apiUrl(model, stream){
+  var base='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':'+(stream?'streamGenerateContent?alt=sse&key=':'generateContent?key=');
+  return base+encodeURIComponent(S.setting.key);
+}
+
+function friendlyError(status, msg){
+  var m=(msg||'').toLowerCase();
+  if(status===400 && m.indexOf('api key')>=0) return 'API 키가 올바르지 않아요. 설정에서 다시 확인해 주세요.';
+  if(status===403) return '이 키로는 이 모델을 쓸 수 없어요. 결제·약관 동의 상태이거나, 설정에서 다른 모델을 골라 보세요.';
+  if(status===429) return '무료 한도를 넘었어요. 잠시 뒤나 내일 다시 해보세요. (결제를 켜면 이어집니다)';
+  if(status===404) return '모델 이름을 찾지 못했어요. 설정에서 [키 확인·모델 새로고침]을 눌러 목록에서 고르세요.';
+  if(m.indexOf('youtube')>=0||m.indexOf('video')>=0||m.indexOf('file')>=0){
+    return '영상을 읽지 못했어요. 비공개·연령제한·너무 긴 영상일 수 있어요. 자막을 붙여넣고 [영상은 보내지 않고]를 체크해 다시 해보세요.';
+  }
+  if(status===500||status===503) return '구글 서버가 잠시 바쁩니다. 30초 뒤 다시 눌러 주세요.';
+  return '요청이 실패했어요 ('+(status||'네트워크')+'). '+(msg||'');
+}
+
+function callStream(body, onText){
+  return fetch(apiUrl(currentModel(), true), {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+  }).then(function(res){
+    if(!res.ok){ return res.text().then(function(t){ throw {status:res.status, msg:t}; }); }
+    var reader=res.body.getReader(), dec=new TextDecoder(), buf='', text='', usage=null, fin=null;
+    function pump(){
+      return reader.read().then(function(ch){
+        if(ch.done){ return {text:text, usage:usage, finish:fin}; }
+        buf+=dec.decode(ch.value,{stream:true});
+        var idx;
+        while((idx=buf.indexOf('\n\n'))>=0){
+          var chunk=buf.slice(0,idx); buf=buf.slice(idx+2);
+          chunk.split('\n').forEach(function(line){
+            if(line.indexOf('data:')!==0) return;
+            var data=line.slice(5).trim();
+            if(!data||data==='[DONE]') return;
+            var j; try{ j=JSON.parse(data); }catch(e){ return; }
+            if(j.usageMetadata) usage=j.usageMetadata;
+            var cand=(j.candidates||[])[0];
+            if(cand){
+              if(cand.finishReason) fin=cand.finishReason;
+              var ps=(cand.content&&cand.content.parts)||[];
+              ps.forEach(function(p){ if(p.text){ text+=p.text; onText(text); } });
+              if(cand.finishReason==='SAFETY'||cand.finishReason==='PROHIBITED_CONTENT') fin=cand.finishReason;
+            }
+            if(j.promptFeedback&&j.promptFeedback.blockReason){ throw {status:400,msg:'차단: '+j.promptFeedback.blockReason}; }
+          });
+        }
+        return pump();
+      });
+    }
+    return pump();
+  });
+}
+
+function callOnce(body){
+  return fetch(apiUrl(currentModel(), false), {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+  }).then(function(res){
+    return res.text().then(function(t){
+      var j; try{ j=JSON.parse(t); }catch(e){ throw {status:res.status,msg:t.slice(0,300)}; }
+      if(!res.ok){ throw {status:res.status, msg:(j.error&&j.error.message)||t.slice(0,300)}; }
+      var text='', cands=j.candidates||[];
+      (cands[0]&&cands[0].content&&cands[0].content.parts||[]).forEach(function(p){ if(p.text) text+=p.text; });
+      return {text:text, usage:j.usageMetadata, finish:(cands[0]||{}).finishReason};
+    });
+  });
+}
+
+function generate(){
+  if(S.running) return;
+  if(!S.setting.key){ openSet(); warn('먼저 <b>설정</b>에서 내 Gemini API 키를 저장해 주세요. (1분이면 발급됩니다)'); return; }
+  var id=parseVideoId($('#url').value);
+  if(id) S.video.id=id;
+  var tr=cleanTranscript($('#tr').value);
+  if(!S.video.id && !tr){ warn('유튜브 주소를 넣거나, 자막·메모를 붙여넣어 주세요.'); return; }
+  if(!S.video.id && !$('#noVideo').checked){ $('#noVideo').checked=true; }
+  warn('');
+
+  S.running=true;
+  $('#btnGo').disabled=true; $('#btnGo').textContent='만드는 중…';
+  $('#meter').style.display='flex'; $('#meterT').textContent='영상 읽는 중…';
+  $('#log').textContent=''; $('#log').classList.remove('on');
+  $('#result').classList.remove('on');
+  $('#card3').scrollIntoView({behavior:'smooth',block:'start'});
+
+  var mode=S.mode;
+  var base={noVideo: $('#noVideo').checked, resolution:true, think:S.setting.think};
+  var first=buildBody(mode, base);
+  var started=Date.now();
+  var tick=setInterval(function(){
+    var s=Math.round((Date.now()-started)/1000);
+    $('#meterT').textContent='만드는 중… '+s+'초 (30초~2분 걸려요)';
+  },1000);
+
+  var got=0;
+  function onText(t){
+    got=t.length;
+    if(got%200<20){ $('#meterT').textContent='글 쓰는 중… '+Math.round((Date.now()-started)/1000)+'초 / '+got.toLocaleString()+'자'; }
+  }
+
+  callStream(first, onText)
+    .catch(function(err){
+      logline('[1차 실패] '+(err.status||'')+' '+((err.msg||'').slice(0,200)));
+      var softer=buildBody(mode, {noVideo:base.noVideo, resolution:false, think:'NONE'});
+      return callOnce(softer).catch(function(e2){
+        logline('[2차 실패] '+(e2.status||'')+' '+((e2.msg||'').slice(0,200)));
+        var minimal=buildBody(mode, {noVideo:base.noVideo, resolution:false, think:'NONE'});
+        delete minimal.generationConfig.maxOutputTokens;
+        return callOnce(minimal);
+      });
+    })
+    .then(function(r){
+      clearInterval(tick);
+      if(!r.text || !r.text.trim()) throw {status:0,msg:'빈 응답 (finish: '+(r.finish||'?')+')'};
+      S.md=r.text;
+      S.usage=r.usage||null;
+      S.sample=false;
+      if(r.finish==='MAX_TOKENS') warn('분량이 길어 뒷부분이 잘렸어요. 설정에서 <b>생각 깊이</b>를 낮추거나 분량을 <b>짧게</b>로 바꿔 다시 만들어 보세요.');
+      S.meta={mode:mode, title:(S.video.title||'제목 없음'), vid:S.video.id, when:Date.now(), model:currentModel()};
+      showResult(r.text, r.usage, r.finish);
+      saveHistory();
+    })
+    .catch(function(err){
+      clearInterval(tick);
+      logline('[최종 실패] '+(err.status||'')+' '+((err.msg||'').slice(0,300)));
+      warn(friendlyError(err.status, err.msg));
+      if($('#log').textContent) $('#log').classList.add('on');
+    })
+    .then(function(){
+      S.running=false;
+      $('#btnGo').disabled=false; $('#btnGo').textContent='✨ 자료 만들기';
+      $('#meter').style.display='none';
+    });
+}
+
+/* ============ 마크다운 렌더 ============ */
+function inlineMd(s){
+  var t=esc(s);
+  t=t.replace(/`([^`]+)`/g,'<code>$1</code>');
+  t=t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  t=t.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+  t=t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return t;
+}
+function splitRow(l){
+  var s=l.trim().replace(/^\|/,'').replace(/\|$/,'');
+  return s.split('|').map(function(c){ return c.trim(); });
+}
+function mdBlocks(md){
+  var lines=String(md).replace(/\r/g,'').split('\n'), out=[], i=0, para=[];
+  function flush(){ if(para.length){ out.push('<p>'+inlineMd(para.join(' '))+'</p>'); para=[]; } }
+  while(i<lines.length){
+    var l=lines[i];
+    if(/^```/.test(l)){
+      flush(); var buf=[]; i++;
+      while(i<lines.length && !/^```/.test(lines[i])){ buf.push(lines[i]); i++; }
+      i++; out.push('<pre><code>'+esc(buf.join('\n'))+'</code></pre>'); continue;
+    }
+    if(/^\s*\|/.test(l) && i+1<lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1])){
+      flush();
+      var head=splitRow(l); i+=2; var rows=[];
+      while(i<lines.length && /^\s*\|/.test(lines[i])){ rows.push(splitRow(lines[i])); i++; }
+      var h='<div class="tw"><table><thead><tr>'+head.map(function(c){return '<th>'+inlineMd(c)+'</th>';}).join('')+'</tr></thead><tbody>';
+      h+=rows.map(function(r){ return '<tr>'+r.map(function(c){return '<td>'+inlineMd(c)+'</td>';}).join('')+'</tr>'; }).join('');
+      out.push(h+'</tbody></table></div>'); continue;
+    }
+    if(/^(\*\*\*|---|___)\s*$/.test(l)){ flush(); out.push('<hr>'); i++; continue; }
+    if(/^#{1,4}\s+/.test(l)){
+      flush(); var m=l.match(/^(#{1,4})\s+(.*)$/), lv=m[1].length, txt=m[2];
+      out.push('<h'+lv+'>'+inlineMd(txt)+'</h'+lv+'>'); i++; continue;
+    }
+    if(/^>\s?/.test(l)){
+      flush(); var q=[];
+      while(i<lines.length && /^>\s?/.test(lines[i])){ q.push(lines[i].replace(/^>\s?/,'')); i++; }
+      out.push('<blockquote>'+inlineMd(q.join(' '))+'</blockquote>'); continue;
+    }
+    if(/^\s*([-*+]|\d+\.)\s+/.test(l)){
+      flush(); var ordered=/^\s*\d+\./.test(l), items=[];
+      while(i<lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])){
+        items.push(lines[i].replace(/^\s*([-*+]|\d+\.)\s+/,'')); i++;
+      }
+      out.push('<'+(ordered?'ol':'ul')+'>'+items.map(function(t){ return '<li>'+inlineMd(t)+'</li>'; }).join('')+'</'+(ordered?'ol':'ul')+'>');
+      continue;
+    }
+    if(!l.trim()){ flush(); i++; continue; }
+    para.push(l.trim()); i++;
+  }
+  flush();
+  return out;
+}
+
+function renderDoc(md){
+  var blocks=mdBlocks(md).join('\n');
+  var holder=document.createElement('div'); holder.innerHTML=blocks;
+  var sections=[]; var cur=null;
+  Array.prototype.slice.call(holder.childNodes).forEach(function(node){
+    if(node.nodeType===1 && /^H2$/.test(node.tagName)){
+      cur={title:node.textContent, nodes:[node]}; sections.push(cur);
+    } else if(cur){ cur.nodes.push(node); }
+    else { cur={title:'', nodes:[node]}; sections.push(cur); }
+  });
+  sections.forEach(function(sec){
+    var h2=sec.nodes[0];
+    if(h2 && /^H2$/.test(h2.tagName)){
+      var btn=document.createElement('button');
+      btn.className='copy'; btn.textContent='복사';
+      btn.addEventListener('click',function(){
+        var txt='## '+sec.title+'\n'+sec.nodes.slice(1).map(function(n){
+          return n.innerText||''; }).join('\n\n');
+        copyText(txt, '「'+sec.title.slice(0,14)+'」 복사했어요');
+      });
+      h2.appendChild(btn);
+    }
+  });
+  var doc=$('#doc'); doc.innerHTML='';
+  while(holder.firstChild) doc.appendChild(holder.firstChild);
+}
+
+function showResult(md, usage, finish){
+  var box=document.getElementById('doc');
+  var head=document.createElement('div');
+  head.style.cssText='font-size:12.5px;color:var(--sub);margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center';
+  var c=costKrw(currentModel(), usage);
+  var bits=['모드 '+(S.meta.mode==='A'?'교육자료':'대본·기획'), currentModel()];
+  if(S.sample){ bits=['샘플 미리보기 (실제 생성 아님)','모드 '+(S.meta.mode==='A'?'교육자료':'대본·기획')]; }
+  if(c){ bits.push('입력 '+c.inTok.toLocaleString()+' · 출력 '+c.outTok.toLocaleString()+' 토큰'); bits.push('약 '+c.krw.toLocaleString()+'원'); }
+  if(finish && finish!=='STOP') bits.push('종료: '+finish);
+  head.textContent=bits.join(' · ');
+  renderDoc(md);
+  box.parentNode.insertBefore(head, box);
+  var old=document.querySelector('.metaline'); if(old) old.remove();
+  head.className='metaline';
+  $('#result').classList.add('on');
+  $('#result').scrollIntoView({behavior:'smooth',block:'start'});
+  $('#btnGo').textContent='✨ 다시 만들기';
+}
+
+/* ============ 복사·저장 ============ */
+function copyText(txt, msg){
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.top='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast(msg||'복사했어요'); }catch(e){ toast('복사가 안 됐어요. 길게 눌러 선택해 주세요'); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast(msg||'복사했어요'); }).catch(fallback);
+  } else fallback();
+}
+function fileName(ext){
+  var d=new Date(), p=function(n){return String(n).padStart(2,'0');};
+  var base=(S.meta.title||'수업공방').replace(/[\\/:*?"<>|]/g,'').slice(0,40).trim()||'수업공방';
+  return p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+'_'+base+(S.mode==='A'?'_교육자료':'_대본기획')+'.'+ext;
+}
+function download(ext){
+  if(!S.md){ toast('먼저 자료를 만들어 주세요'); return; }
+  var blob, name=fileName(ext);
+  if(ext==='html'){
+    var body=mdBlocks(S.md).join('\n');
+    var html=CTRL.replace('__T__', esc(S.meta.title||'수업공방')).replace('__B__', body).replace('__D__', new Date().toLocaleString('ko-KR'));
+    blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  } else {
+    var head='# '+(S.meta.title||'')+'\n\n'+(S.video.id?('원본: https://www.youtube.com/watch?v='+S.video.id+'\n\n'):'')+'';
+    blob=new Blob([head+S.md],{type:'text/markdown;charset=utf-8'});
+  }
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
+  toast(name+' 저장했어요');
+}
+
+/* ============ 기록 ============ */
+function saveHistory(){
+  var arr=LS.get('hist', []);
+  arr.unshift({ts:Date.now(), mode:S.meta.mode, title:S.meta.title, vid:S.meta.vid, md:S.md, model:currentModel(),
+               usage:S.usage? {p:S.usage.promptTokenCount||0, c:(S.usage.candidatesTokenCount||0)+(S.usage.thoughtsTokenCount||0)}:null});
+  if(arr.length>15) arr=arr.slice(0,15);
+  LS.set('hist', arr);
+}
+function openHist(){
+  var arr=LS.get('hist', []);
+  var box=$('#histList'); box.innerHTML='';
+  if(!arr.length){ box.innerHTML='<p class="note" style="padding:16px 4px">아직 만든 자료가 없어요. 첫 자료를 만들어 보세요!</p>'; }
+  arr.forEach(function(h, idx){
+    var d=document.createElement('div'); d.className='hist';
+    var b=document.createElement('div'); b.className='b';
+    var t=document.createElement('b'); t.textContent=h.title||'(제목 없음)';
+    var s=document.createElement('span'); s.textContent=fmtDate(h.ts)+' · '+(h.mode==='A'?'교육자료':'대본')+(h.usage?(' · 약 '+(costKrw(h.model,h.usage)||{krw:0}).krw+'원'):'');
+    b.appendChild(t); b.appendChild(s);
+    var bad=document.createElement('span'); bad.className='badge'; bad.textContent=h.mode==='A'?'A':'B';
+    d.appendChild(b); d.appendChild(bad);
+    d.addEventListener('click',function(){
+      S.md=h.md; S.meta={mode:h.mode,title:h.title,vid:h.vid,model:h.model}; S.usage=h.usage; S.video.id=h.vid||S.video.id; S.sample=false;
+      closeSheets(); showResult(h.md, h.usage, null); toast('불러왔어요');
+    });
+    box.appendChild(d);
+  });
+  $('#sheetHist').classList.add('on');
+}
+
+/* ============ 설정 ============ */
+function openSet(){
+  $('#key').value=S.setting.key||'';
+  $('#model').value=S.setting.model||'gemini-3.8-flash';
+  if(!$('#model').value) $('#model').selectedIndex=0;
+  $('#modelCustom').value=S.setting.custom||'';
+  $('#think').value=S.setting.think||'LOW';
+  $('#dTarget').value=S.setting.dTarget||'';
+  $('#dTone').value=S.setting.dTone||'';
+  $('#dBudget').value=S.setting.dBudget||'';
+  var arr=LS.get('hist',[]);
+  var total=0; arr.forEach(function(h){ var c=costKrw(h.model,h.usage||{}); if(c) total+=c.krw; });
+  $('#usageLine').textContent='이 폰에서 만든 자료 '+arr.length+'건 · 누적 추정 '+(total?total.toLocaleString()+'원':'0원');
+  $('#sheetSet').classList.add('on');
+}
+function closeSheets(){ $$('.sheet').forEach(function(s){ s.classList.remove('on'); }); }
+
+function checkKey(){
+  var k=($('#key').value||'').trim();
+  if(!k){ toast('키를 먼저 입력해 주세요'); return; }
+  S.setting.key=k; persist();
+  $('#modelChips').innerHTML='<span class="chip">확인 중…</span>';
+  fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+encodeURIComponent(k))
+    .then(function(r){ return r.text().then(function(t){ var j; try{j=JSON.parse(t);}catch(e){throw{status:r.status,msg:t.slice(0,200)};} if(!r.ok) throw {status:r.status,msg:(j.error&&j.error.message)||''}; return j; }); })
+    .then(function(j){
+      var models=(j.models||[]).filter(function(m){
+        var n=(m.name||'').replace('models/','');
+        return (m.supportedGenerationMethods||[]).indexOf('generateContent')>=0 && n.indexOf('image')<0 && n.indexOf('tts')<0 && n.indexOf('live')<0 && n.indexOf('embedding')<0 && n.indexOf('transcribe')<0;
+      }).map(function(m){ return (m.name||'').replace('models/',''); });
+      var box=$('#modelChips'); box.innerHTML='';
+      if(!models.length){ box.innerHTML='<span class="chip warn">쓸 수 있는 모델이 없어요</span>'; return; }
+      var ok=document.createElement('span'); ok.className='chip ok'; ok.textContent='키 정상 · 모델 '+models.length+'개'; box.appendChild(ok);
+      models.slice(0,24).forEach(function(n){
+        var c=document.createElement('button'); c.className='chip'; c.style.border='0'; c.style.cursor='pointer';
+        c.textContent=n; c.addEventListener('click',function(){
+          $('#modelCustom').value=n; S.setting.custom=n; persist(); toast(n+' 선택');
+        });
+        box.appendChild(c);
+      });
+      var hasSel=models.indexOf($('#model').value)<0;
+      if(hasSel){
+        var pref=models.filter(function(n){return /flash/.test(n);})[0]||models[0];
+        $('#modelCustom').value=pref; S.setting.custom=pref; persist();
+        toast('이 키에서 쓸 수 있는 모델로 바꿨어요: '+pref);
+      }
+      var free=models.filter(function(n){return /flash/.test(n);}).slice(0,6);
+      if(free.length){ var f=document.createElement('div'); f.className='note'; f.style.marginTop='8px';
+        f.textContent='추천: '+free.join(', '); box.parentNode.insertBefore(f, box.nextSibling); }
+    })
+    .catch(function(e){
+      var box=$('#modelChips'); box.innerHTML='';
+      var c=document.createElement('span'); c.className='chip warn'; c.textContent='키 확인 실패'; box.appendChild(c);
+      logline('키 확인: '+(e.status||'')+' '+(e.msg||''));
+      toast(friendlyError(e.status, e.msg));
+    });
+}
+
+function persist(){
+  LS.set('setting', S.setting);
+  var m=currentModel();
+  $('#costHint').innerHTML='지금 모델 <b>'+esc(m)+'</b> · 10분 영상 1편이면 약 <b>'+
+    (priceOf(m).i<=0.35?'25~40':(priceOf(m).i<=1?'60~90':'120~180'))+'원</b>. 무료 등급 키를 쓰면 <b>0원</b>입니다.';
+}
+
+/* ============ 이벤트 ============ */
+function init(){
+  persist();
+  $('#btnMeta').addEventListener('click', fetchMeta);
+  $('#url').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); fetchMeta(); } });
+  $('#url').addEventListener('paste', function(){ setTimeout(fetchMeta, 250); });
+
+  $$('#modeSeg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#modeSeg button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      S.mode=b.getAttribute('data-mode');
+      $('#paneA').style.display = S.mode==='A'?'block':'none';
+      $('#paneB').style.display = S.mode==='B'?'block':'none';
+      if(S.mode==='B'){
+        if(!$('#target').value) $('#target').value=S.setting.dTarget||'';
+        if(!$('#tone').value) $('#tone').value=S.setting.dTone||'';
+        if(!$('#budget').value) $('#budget').value=S.setting.dBudget||'';
+      }
+      $('#btnGo').textContent = S.mode==='A'?'✨ 교육자료 만들기':'✨ 대본·기획 만들기';
+    });
+  });
+
+  $('#tr').addEventListener('input', updateTrChips);
+  $('#btnClearTr').addEventListener('click', function(){ $('#tr').value=''; updateTrChips(); });
+  $('#btnFile').addEventListener('click', function(){ $('#file').click(); });
+  $('#file').addEventListener('change', function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){ $('#tr').value=cleanTranscript(String(r.result)); updateTrChips(); toast('자막을 정리해 넣었어요'); };
+    r.readAsText(f, 'utf-8');
+  });
+
+  $('#btnGo').addEventListener('click', function(){
+    if($('#result').classList.contains('on') && S.md && !S.running){
+      // 결과가 있으면 바닥 버튼은 다시 만들기
+    }
+    generate();
+  });
+
+  $('#btnSet').addEventListener('click', openSet);
+  $('#btnHist').addEventListener('click', openHist);
+  $$('[data-close]').forEach(function(b){ b.addEventListener('click', closeSheets); });
+  $$('.sheet').forEach(function(s){ s.addEventListener('click', function(e){ if(e.target===s) closeSheets(); }); });
+
+  $('#btnSaveKey').addEventListener('click', function(){
+    S.setting.key=($('#key').value||'').trim();
+    S.setting.model=$('#model').value;
+    S.setting.custom=($('#modelCustom').value||'').trim();
+    S.setting.think=$('#think').value;
+    persist(); toast(S.setting.key?'키를 저장했어요':'키를 비웠어요');
+  });
+  $('#btnCheck').addEventListener('click', checkKey);
+  $('#btnDelKey').addEventListener('click', function(){
+    S.setting.key=''; $('#key').value=''; persist(); toast('키를 삭제했어요');
+  });
+  $('#btnEye').addEventListener('click', function(){
+    var k=$('#key'); k.type = k.type==='password'?'text':'password';
+    this.textContent = k.type==='password'?'보기':'가리기';
+  });
+  $('#model').addEventListener('change', function(){ S.setting.model=this.value; S.setting.custom=''; $('#modelCustom').value=''; persist(); });
+  $('#think').addEventListener('change', function(){ S.setting.think=this.value; persist(); });
+  $('#btnSaveDef').addEventListener('click', function(){
+    S.setting.dTarget=$('#dTarget').value; S.setting.dTone=$('#dTone').value; S.setting.dBudget=$('#dBudget').value;
+    persist(); toast('기본값을 저장했어요');
+  });
+
+  $('#btnAllCopy').addEventListener('click', function(){ if(!S.md){toast('먼저 만들어 주세요');return;} copyText(S.md,'전체 복사했어요'); });
+  $('#btnMd').addEventListener('click', function(){ download('md'); });  $('#btnHtml').addEventListener('click', function(){ download('html'); });
+  $('#btnNew').addEventListener('click', function(){
+    $('#result').classList.remove('on'); $('#url').value=''; $('#tr').value=''; $('#metaChips').innerHTML='';
+    $('#vidBox').style.display='none'; S.md=''; S.video={id:'',title:'',author:'',thumb:''}; updateTrChips();
+    $('#btnGo').textContent='✨ 자료 만들기'; S.sample=false;
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  $('#btnSample').addEventListener('click', function(){
+    S.sample=true;
+    S.md = S.mode==='A'? SAMPLE_A : SAMPLE_B;
+    S.meta={mode:S.mode, title:'샘플 미리보기', vid:S.video.id||'', when:Date.now(), model:currentModel()};
+    S.usage=null;
+    showResult(S.md, null, null);
+    toast('샘플이에요 · 실제 생성은 [✨ 자료 만들기]');
+  });
+
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+  if(!S.setting.key) setTimeout(function(){ toast('⚙️ 설정에서 API 키를 먼저 넣어 주세요'); }, 1200);
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
