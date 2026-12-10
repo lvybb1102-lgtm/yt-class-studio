@@ -26,6 +26,7 @@ body{
   background:var(--bg); color:var(--ink); font-size:16px; line-height:1.55;
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  word-break:keep-all; overflow-wrap:break-word;
 }
 header{
   position:sticky;top:0;z-index:30;background:var(--brand);color:#fff;
@@ -70,11 +71,12 @@ textarea{min-height:88px;resize:vertical;line-height:1.5}
 .btn[disabled]{opacity:.5}
 .seg{display:flex;gap:8px;margin:6px 0 2px}
 .seg button{
-  flex:1;font:inherit;font-weight:800;font-size:14.5px;padding:14px 8px;border-radius:14px;
+  flex:1;font:inherit;font-weight:800;font-size:14.5px;padding:14px 6px;border-radius:14px;
   border:1.5px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;min-height:56px;
   line-height:1.25;
 }
-.seg button b{display:block;font-size:15px;color:var(--ink)}
+.seg button b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.seg button i{display:block;font-style:normal;font-size:12px;font-weight:700;opacity:.85}
 .seg button.on{border-color:var(--brand2);background:rgba(23,118,111,.09);color:var(--brand2)}
 .seg button.on b{color:var(--brand2)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
@@ -180,8 +182,8 @@ table.p th{color:var(--sub);font-weight:700}
     <p class="hint">유튜브 주소를 붙여넣고 <b>가져오기</b>를 누르세요. AI가 영상을 <b>직접 보고</b> 자료를 만듭니다. (자막이 없어도 됩니다)</p>
     <div class="row">
       <input id="url" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"
-             placeholder="https://youtu.be/… 또는 youtu.be/…">
-      <button class="btn primary" id="btnMeta" style="flex:none;padding:12px 16px">가져오기</button>
+             placeholder="https://youtu.be/…">
+      <button class="btn primary" id="btnMeta" style="flex:none;padding:12px 14px;font-size:15px">가져오기</button>
     </div>
     <div class="chips" id="metaChips"></div>
     <div class="vid" id="vidBox" style="display:none">
@@ -212,8 +214,8 @@ table.p th{color:var(--sub);font-weight:700}
   <section class="card" id="card2">
     <h2><span class="num">2</span>무엇을 만들까요</h2>
     <div class="seg" id="modeSeg">
-      <button data-mode="A" class="on"><b>교육자료</b>초등 눈높이 6단계</button>
-      <button data-mode="B"><b>대본·기획</b>쇼츠 마스터 프롬프트</button>
+      <button data-mode="A" class="on"><b>교육자료</b><i>초등 눈높이 6단계</i></button>
+      <button data-mode="B"><b>대본·기획</b><i>쇼츠 마스터 프롬프트</i></button>
     </div>
 
     <div id="paneA">
