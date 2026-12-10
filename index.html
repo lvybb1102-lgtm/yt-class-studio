@@ -1026,7 +1026,8 @@ function copyText(txt, msg){
 function fileName(ext){
   var d=new Date(), p=function(n){return String(n).padStart(2,'0');};
   var base=(S.meta.title||'수업공방').replace(/[\\/:*?"<>|]/g,'').slice(0,40).trim()||'수업공방';
-  return p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+'_'+base+(S.mode==='A'?'_교육자료':'_대본기획')+'.'+ext;
+  var tag=(S.meta.mode==='A')?'_교육자료':'_대본기획';
+  return p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+'_'+base+tag+'.'+ext;
 }
 function download(ext){
   if(!S.md){ toast('먼저 자료를 만들어 주세요'); return; }
@@ -1036,7 +1037,8 @@ function download(ext){
     var html=CTRL.replace('__T__', esc(S.meta.title||'수업공방')).replace('__B__', body).replace('__D__', new Date().toLocaleString('ko-KR'));
     blob=new Blob([html],{type:'text/html;charset=utf-8'});
   } else {
-    var head='# '+(S.meta.title||'')+'\n\n'+(S.video.id?('원본: https://www.youtube.com/watch?v='+S.video.id+'\n\n'):'')+'';
+    var head=(S.video.id?('원본: https://www.youtube.com/watch?v='+S.video.id+'\n\n'):'');
+    if(S.md.trim().indexOf('#')!==0 && S.meta.title) head+='# '+S.meta.title+'\n\n';
     blob=new Blob([head+S.md],{type:'text/markdown;charset=utf-8'});
   }
   var a=document.createElement('a');
