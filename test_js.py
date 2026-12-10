@@ -145,7 +145,7 @@ check("포맷 분기 포함", "-14 LUFS" in pb and "1080×1920" in pb, "format m
 body = json.loads(res["body"])
 check("요청에 fileData(유튜브)", body["contents"][0]["parts"][0].get("fileData", {}).get("fileUri", "").endswith("a0iBRRoDnDw"), body["contents"][0]["parts"][0])
 check("요청에 mimeType", body["contents"][0]["parts"][0].get("fileData", {}).get("mimeType") == "video/mp4", body["contents"][0]["parts"][0])
-check("mediaResolution 설정", body["generationConfig"].get("mediaResolution") == "MEDIA_RESOLUTION_LOW", body["generationConfig"])
+check("mediaResolution 미전송(모델별 스키마 차이 회피)", "mediaResolution" not in body["generationConfig"], body["generationConfig"])
 check("thinking LOW", body["generationConfig"].get("thinkingConfig", {}).get("thinkingLevel") == "LOW", body["generationConfig"])
 check("systemInstruction 존재", "systemInstruction" in body, list(body.keys()))
 

@@ -769,7 +769,8 @@ function buildBody(mode, opts){
       maxOutputTokens: mode==='A'?8192:16384
     }
   };
-  if(opts.resolution) body.generationConfig.mediaResolution='MEDIA_RESOLUTION_LOW';
+  // mediaResolution은 모델·스키마에 따라 형식이 달라 실패 위험이 있어 보내지 않습니다.
+  // (Gemini 3 이상의 기본값이 이미 저해상도에 해당해 요금 차이도 거의 없습니다)
   if(opts.think && opts.think!=='NONE') body.generationConfig.thinkingConfig={thinkingLevel:opts.think};
   return body;
 }
